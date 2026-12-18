@@ -2,3 +2,4 @@
 __pycache__/
 # Uncomment to keep your raw Goodreads export out of the repository:
 # data/goodreads_library_export.csv
+_deck-assets-tmp/usability-test-page.jpg
