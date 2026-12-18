@@ -11,7 +11,7 @@
   }
 
   // ---------- Theme ----------
-  // Two controls set the same preference: Appearance in the avatar menu and the footer switch.
+  // The Appearance line in the avatar menu sets the preference (the footer switch was removed).
   var mq = window.matchMedia("(prefers-color-scheme: dark)");
   var THEME_INPUTS = 'input[name="theme"], input[name="theme-footer"]';
   function applyTheme() {

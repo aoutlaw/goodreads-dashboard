@@ -1,0 +1,85 @@
+/* Settings gear, settings panel and the Appearance line in the profile menu.
+   Used by index.html and reading-stats.html. Built on tokens.css + styles.css. */
+
+/* Gear button: same 40px hit area as the other header controls, visible at every width. */
+.settings-button {
+  display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px;
+  border: 0; background: none; border-radius: var(--radius-full); color: var(--text-primary); cursor: pointer;
+}
+.settings-button:hover { background: var(--bg-subtle); }
+.settings-button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .settings-button svg { transition: transform 300ms var(--ease-out); }
+  .settings-button:hover svg, .settings-button[aria-expanded="true"] svg { transform: rotate(45deg); }
+}
+
+/* Appearance line under Account settings in the profile menu. */
+.menu-list .appearance-line { padding: 8px 20px; }
+.appearance-line .theme-switch { display: flex; width: 100%; justify-content: space-between; }
+.appearance-line .theme-switch legend { float: left; margin: 0; color: var(--text-primary); font-size: var(--type-caption); }
+.appearance-line .theme-switch__options { margin-left: auto; }
+
+/* Panel: right-side drawer on desktop and tablet. */
+.settings { position: fixed; inset: 0; z-index: 50; }
+.settings[hidden] { display: none; }
+.settings__scrim { position: absolute; inset: 0; background: var(--scrim); animation: fade 200ms var(--ease-out); }
+.settings__panel {
+  position: absolute; top: 0; right: 0; bottom: 0; width: min(400px, 100vw); overflow-y: auto;
+  display: flex; flex-direction: column; gap: 24px; padding: 28px;
+  background: var(--bg-surface); color: var(--text-primary); box-shadow: var(--shadow-pop);
+  animation: slide-in 240ms var(--ease-out);
+}
+.settings__panel:focus { outline: none; }
+@keyframes slide-in { from { transform: translateX(24px); opacity: 0; } }
+.settings__head { display: flex; align-items: center; justify-content: space-between; }
+.settings__title { margin: 0; font-size: 24px; font-weight: 700; }
+.settings__close {
+  width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center;
+  border: 0; background: none; border-radius: var(--radius-full); color: var(--text-primary); cursor: pointer;
+}
+.settings__close:hover { background: var(--bg-subtle); }
+.settings__group { display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid var(--border-default); }
+.settings__head + .settings__group { border-top: 0; padding-top: 0; }
+.settings__section { margin: 0 0 4px; font-size: 19px; font-weight: 700; line-height: 1.25; color: var(--text-primary); }
+.settings__name { margin: 0; font-size: 15px; font-weight: 600; color: var(--text-primary); }
+.settings__help { margin: 0 0 8px; color: var(--text-secondary); font-size: var(--type-caption); line-height: 1.45; }
+.settings__note { display: block; margin-top: 4px; font-style: italic; color: var(--text-tertiary); }
+.settings__all { color: var(--text-link); font-size: var(--type-caption); font-weight: 600; }
+
+/* Reading sources rows */
+.sources { list-style: none; margin: 0; padding: 0; }
+.source { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--border-default); }
+.source__name { display: block; font-weight: 600; font-size: 15px; }
+.source__status { display: block; font-size: 13px; color: var(--text-secondary); }
+.source.is-connected .source__status { color: var(--data-secondary); font-weight: 600; }
+.source .button { flex: none; min-width: 112px; }
+
+/* Bottom sheet on phones */
+@media (max-width: 599px) {
+  .settings__panel {
+    top: auto; left: 0; width: 100%; max-height: calc(100vh - 56px); max-height: calc(100dvh - 56px);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+    animation: slide-up 260ms var(--ease-out);
+  }
+  @keyframes slide-up { from { transform: translateY(32px); opacity: 0; } }
+}
+
+/* Confirmation message with Undo (bottom center, does not block the page) */
+.snack {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 70;
+  display: flex; align-items: center; gap: 16px; padding: 12px 12px 12px 20px; border-radius: var(--radius-md);
+  background: var(--bg-inverse); color: var(--text-inverse); box-shadow: var(--shadow-pop);
+  font-size: var(--type-caption); font-weight: 600; max-width: calc(100vw - 32px);
+  animation: pop-in 220ms var(--ease-out);
+}
+.snack[hidden] { display: none; }
+.snack button {
+  border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline;
+  padding: 8px 10px; border-radius: var(--radius-sm); cursor: pointer;
+}
+.snack button:focus-visible { outline: 3px solid var(--data-primary-soft); }
+:root[data-theme="dark"] .snack { background: #f6f5f2; color: #1f2227; }
+
+@media (prefers-reduced-motion: reduce) {
+  .settings__panel, .settings__scrim, .snack { animation: none; }
+}
